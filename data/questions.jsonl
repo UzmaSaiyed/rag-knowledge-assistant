@@ -1,0 +1,2 @@
+{"id": "q001", "question": "Which dataset was used to train the model?", "answerable": true, "doc_id": "paper01", "page": 5, "evidence": "short phrase from that page", "split": "dev"}
+{"id": "q041", "question": "How much did the training cost in rupees?", "answerable": false, "doc_id": null, "page": null, "evidence": "", "split": "test"}
