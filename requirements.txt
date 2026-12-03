@@ -5,3 +5,4 @@ psycopg[binary]
 pgvector
 sentence-transformers
 langchain-text-splitters
+rank-bm25

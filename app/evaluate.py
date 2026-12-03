@@ -1,14 +1,25 @@
 # Scores a search method on the labeled questions
-# Run with: python -m app.evaluate --method vector --split dev
+# Run with: python -m app.evaluate --method hybrid --split dev
 import argparse
 import json
 import time
 from pathlib import Path
 
 from app.config import CHUNK_OVERLAP, CHUNK_SIZE, EMBED_MODEL, QUESTIONS
-from app.retrieval import QUERY_PREFIX, build_vector_search
+from app.retrieval import (
+    CANDIDATES,
+    QUERY_PREFIX,
+    RRF_K,
+    build_bm25_search,
+    build_hybrid_search,
+    build_vector_search,
+)
 
-METHODS = {"vector": build_vector_search}
+METHODS = {
+    "vector": build_vector_search,
+    "bm25": build_bm25_search,
+    "hybrid": build_hybrid_search,
+}
 K = 10  # how many chunks each search returns
 
 
@@ -83,6 +94,8 @@ def main():
             "chunk_overlap": CHUNK_OVERLAP,
             "k": K,
             "query_prefix": QUERY_PREFIX,
+            "candidates": CANDIDATES,
+            "rrf_k": RRF_K,
         },
         "metrics": metrics,
         "questions": results,
