@@ -2,6 +2,7 @@
 # Run with: python -m app.evaluate --method hybrid --split dev
 import argparse
 import json
+import re
 import time
 from pathlib import Path
 
@@ -17,7 +18,6 @@ from app.retrieval import (
     build_vector_search,
 )
 
-
 METHODS = {
     "vector": build_vector_search,
     "bm25": build_bm25_search,
@@ -25,8 +25,28 @@ METHODS = {
     "vector_rerank": build_vector_rerank_search,
     "hybrid_rerank": build_hybrid_rerank_search,
 }
-
 K = 10  # how many chunks each search returns
+
+
+def squash(text):
+    # Keep lowercase letters and digits only, so spaces, hyphens and line breaks do not matter
+    return re.sub(r"[^a-z0-9]", "", text.lower())
+
+
+def first_rank(hits, test):
+    # Position (starting at 1) of the first hit that passes the test, or None
+    for position, hit in enumerate(hits, start=1):
+        if test(hit):
+            return position
+    return None
+
+
+def recall(results, key, k):
+    return round(sum(1 for r in results if r[key] and r[key] <= k) / len(results), 3)
+
+
+def mrr(results, key):
+    return round(sum(1 / r[key] for r in results if r[key]) / len(results), 3)
 
 
 def main():
@@ -54,19 +74,23 @@ def main():
         hits = search(q["question"], K)
         ms = (time.time() - start) * 1000
 
-        # Rank of the first chunk that is on the right paper and page
-        rank = None
-        for position, hit in enumerate(hits, start=1):
-            if hit["doc_id"] == q["doc_id"] and hit["page"] == q["page"]:
-                rank = position
-                break
+        # Page hit: a chunk from the right paper and page (lenient)
+        page_rank = first_rank(
+            hits, lambda h: h["doc_id"] == q["doc_id"] and h["page"] == q["page"]
+        )
+        # Evidence hit: a chunk from the right paper that contains the evidence quote (strict)
+        evidence = squash(q["evidence"])
+        evidence_rank = first_rank(
+            hits, lambda h: h["doc_id"] == q["doc_id"] and evidence in squash(h["text"])
+        )
 
         results.append(
             {
                 "id": q["id"],
                 "question": q["question"],
                 "gold": f"{q['doc_id']} p{q['page']}",
-                "rank": rank,
+                "page_rank": page_rank,
+                "evidence_rank": evidence_rank,
                 "ms": round(ms, 1),
                 "top3": [f"{h['doc_id']} p{h['page']}" for h in hits[:3]],
             }
@@ -74,9 +98,12 @@ def main():
 
     n = len(results)
     metrics = {
-        "recall@5": round(sum(1 for r in results if r["rank"] and r["rank"] <= 5) / n, 3),
-        "recall@10": round(sum(1 for r in results if r["rank"]) / n, 3),
-        "mrr@10": round(sum(1 / r["rank"] for r in results if r["rank"]) / n, 3),
+        "page_recall@5": recall(results, "page_rank", 5),
+        "page_recall@10": recall(results, "page_rank", 10),
+        "page_mrr@10": mrr(results, "page_rank"),
+        "evidence_recall@5": recall(results, "evidence_rank", 5),
+        "evidence_recall@10": recall(results, "evidence_rank", 10),
+        "evidence_mrr@10": mrr(results, "evidence_rank"),
         "avg_ms": round(sum(r["ms"] for r in results) / n, 1),
     }
 
@@ -84,10 +111,10 @@ def main():
     for name, value in metrics.items():
         print(f"  {name}: {value}")
 
-    print("\nQuestions not found in the top 5:")
+    print("\nQuestions whose evidence is not in the top 5 chunks:")
     for r in results:
-        if not r["rank"] or r["rank"] > 5:
-            print(f"  {r['id']} gold {r['gold']} | rank {r['rank']} | top3 {r['top3']}")
+        if not r["evidence_rank"] or r["evidence_rank"] > 5:
+            print(f"  {r['id']} gold {r['gold']} | evidence rank {r['evidence_rank']}")
             print(f"      {r['question']}")
 
     # Save everything, so every number in the README comes from a file

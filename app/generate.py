@@ -54,9 +54,15 @@ def answer(question, k=TOP_K):
         data = {"answerable": False, "answer": "", "sources_used": []}
 
     # Keep only source numbers that really exist
-    used = sorted(
-        {n for n in data.get("sources_used", []) if isinstance(n, int) and 1 <= n <= len(chunks)}
-    )
+    used = set()
+    for n in data.get("sources_used", []) or []:
+        try:
+            n = int(n)  # accepts 1 and "1"
+        except (TypeError, ValueError):
+            continue
+        if 1 <= n <= len(chunks):
+            used.add(n)
+    used = sorted(used)
     answerable = bool(data.get("answerable")) and bool(data.get("answer")) and bool(used)
 
     return {
@@ -70,6 +76,7 @@ def answer(question, k=TOP_K):
         if answerable
         else [],
         "retrieved": [f"{c['doc_id']} p{c['page']}" for c in chunks],
+        "raw_reply": response.text,
     }
 
 

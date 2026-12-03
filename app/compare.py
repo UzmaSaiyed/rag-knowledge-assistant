@@ -8,8 +8,8 @@ split = sys.argv[1] if len(sys.argv) > 1 else "dev"
 order = ["vector", "bm25", "hybrid", "vector_rerank", "hybrid_rerank"]
 
 lines = [
-    "| Method | recall@5 | recall@10 | MRR@10 | avg ms per question |",
-    "|---|---|---|---|---|",
+    "| Method | page recall@5 | evidence recall@5 | evidence recall@10 | evidence MRR@10 | avg ms per question |",
+    "|---|---|---|---|---|---|",
 ]
 for name in order:
     path = Path("results") / f"retrieval_{name}_{split}.json"
@@ -17,7 +17,8 @@ for name in order:
         continue
     m = json.loads(path.read_text(encoding="utf-8"))["metrics"]
     lines.append(
-        f"| {name} | {m['recall@5']} | {m['recall@10']} | {m['mrr@10']} | {m['avg_ms']} |"
+        f"| {name} | {m['page_recall@5']} | {m['evidence_recall@5']} | "
+        f"{m['evidence_recall@10']} | {m['evidence_mrr@10']} | {m['avg_ms']} |"
     )
 
 text = "\n".join(lines)
