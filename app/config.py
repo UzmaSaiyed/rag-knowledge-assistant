@@ -10,6 +10,8 @@ DATABASE_URL = os.environ.get(
 # Embedding model. Can be changed with the EMBED_MODEL environment variable.
 EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
 
+RERANK_MODEL = os.getenv("RERANK_MODEL", "BAAI/bge-reranker-base")
+RERANK_POOL = 30  # how many chunks the re-ranker looks at
 PDF_DIR = Path("data/pdfs")
 MANIFEST = Path("data/manifest.csv")
 QUESTIONS = Path("data/questions.jsonl")

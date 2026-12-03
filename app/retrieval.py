@@ -2,9 +2,10 @@
 import re
 
 from rank_bm25 import BM25Okapi
-from sentence_transformers import SentenceTransformer
+from sentence_transformers import CrossEncoder, SentenceTransformer
 
-from app.config import EMBED_MODEL
+from app.config import EMBED_MODEL, RERANK_MODEL, RERANK_POOL
+
 from app.db import connect
 
 # BGE works better for short questions when this sentence is put in front
@@ -118,3 +119,28 @@ def build_hybrid_search():
         )
 
     return search
+
+def _reranker():
+    if "reranker" not in _shared:
+        _shared["reranker"] = CrossEncoder(RERANK_MODEL, max_length=512)
+    return _shared["reranker"]
+
+
+def rerank(question, chunks, k):
+    # The cross-encoder reads the question and each chunk together and scores them
+    scores = _reranker().predict([(question, c["text"]) for c in chunks])
+    best = scores.argsort()[::-1][:k]
+    return [dict(chunks[i], score=float(scores[i])) for i in best]
+
+
+def build_vector_rerank_search():
+    _reranker()
+    return lambda question, k=10: rerank(
+        question, vector_candidates(question, RERANK_POOL), k
+    )
+
+
+def build_hybrid_rerank_search():
+    hybrid = build_hybrid_search()
+    _reranker()
+    return lambda question, k=10: rerank(question, hybrid(question, RERANK_POOL), k)

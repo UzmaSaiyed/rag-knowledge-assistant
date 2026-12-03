@@ -5,21 +5,27 @@ import json
 import time
 from pathlib import Path
 
-from app.config import CHUNK_OVERLAP, CHUNK_SIZE, EMBED_MODEL, QUESTIONS
+from app.config import CHUNK_OVERLAP, CHUNK_SIZE, EMBED_MODEL, QUESTIONS, RERANK_MODEL, RERANK_POOL
 from app.retrieval import (
     CANDIDATES,
     QUERY_PREFIX,
     RRF_K,
     build_bm25_search,
+    build_hybrid_rerank_search,
     build_hybrid_search,
+    build_vector_rerank_search,
     build_vector_search,
 )
+
 
 METHODS = {
     "vector": build_vector_search,
     "bm25": build_bm25_search,
     "hybrid": build_hybrid_search,
+    "vector_rerank": build_vector_rerank_search,
+    "hybrid_rerank": build_hybrid_rerank_search,
 }
+
 K = 10  # how many chunks each search returns
 
 
@@ -96,6 +102,8 @@ def main():
             "query_prefix": QUERY_PREFIX,
             "candidates": CANDIDATES,
             "rrf_k": RRF_K,
+            "rerank_model": RERANK_MODEL,
+            "rerank_pool": RERANK_POOL,
         },
         "metrics": metrics,
         "questions": results,
