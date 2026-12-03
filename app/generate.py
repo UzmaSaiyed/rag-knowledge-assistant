@@ -2,6 +2,7 @@
 # Run with: python -m app.generate "your question"
 import json
 import os
+import re
 import sys
 
 from google import genai
@@ -15,13 +16,24 @@ NO_ANSWER = "I don't know based on the documents I have."
 
 SYSTEM = (
     "You answer questions using only the numbered sources you are given. "
-    "Put the number of the source after each sentence it supports, like [1] or [2]. "
-    "If the sources do not contain the answer, set answerable to false and do not guess. "
-    "Reply as JSON with these keys: answerable (true or false), "
-    "answer (text), sources_used (list of source numbers)."
+    "After each sentence, put the number of the source that supports it, like [1] or [2]. "
+    f"If the sources do not contain the answer, reply with exactly this sentence: {NO_ANSWER} "
+    "Do not guess and do not use outside knowledge. Keep the answer short."
 )
 
 _shared = {}
+
+
+def _search():
+    if "search" not in _shared:
+        _shared["search"] = build_hybrid_rerank_search()
+    return _shared["search"]
+
+
+def _client():
+    if "client" not in _shared:
+        _shared["client"] = genai.Client()  # reads GEMINI_API_KEY from the shell
+    return _shared["client"]
 
 
 def build_prompt(question, chunks):
@@ -32,54 +44,62 @@ def build_prompt(question, chunks):
     return f"Sources:\n\n{sources}\n\nQuestion: {question}"
 
 
-def answer(question, k=TOP_K):
-    if "search" not in _shared:
-        _shared["search"] = build_hybrid_rerank_search()
-        _shared["client"] = genai.Client()  # reads GEMINI_API_KEY from the shell
+def cited_numbers(text, count):
+    # Reads markers like [3] or [1, 2] and keeps only numbers that are real sources
+    found = set()
+    for group in re.findall(r"\[([\d,\s]+)\]", text):
+        for part in group.split(","):
+            part = part.strip()
+            if part.isdigit() and 1 <= int(part) <= count:
+                found.add(int(part))
+    return sorted(found)
 
-    chunks = _shared["search"](question, k)
-    response = _shared["client"].models.generate_content(
-        model=MODEL,
-        contents=build_prompt(question, chunks),
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM,
-            response_mime_type="application/json",
-            temperature=0,
-        ),
-    )
 
-    try:
-        data = json.loads(response.text)
-    except (json.JSONDecodeError, TypeError):
-        data = {"answerable": False, "answer": "", "sources_used": []}
-
-    # Keep only source numbers that really exist
-    used = set()
-    for n in data.get("sources_used", []) or []:
-        try:
-            n = int(n)  # accepts 1 and "1"
-        except (TypeError, ValueError):
-            continue
-        if 1 <= n <= len(chunks):
-            used.add(n)
-    used = sorted(used)
-    answerable = bool(data.get("answerable")) and bool(data.get("answer")) and bool(used)
-
+def finish(question, chunks, text):
+    text = text.strip()
+    numbers = cited_numbers(text, len(chunks))
+    refused = text.lower().replace("\u2019", "'").startswith("i don't know")
+    # An answer that cites no source is not trusted
+    answerable = bool(text) and not refused and bool(numbers)
     return {
         "question": question,
         "answerable": answerable,
-        "answer": data["answer"] if answerable else NO_ANSWER,
+        "answer": text if answerable else NO_ANSWER,
         "citations": [
             {"n": n, "doc_id": chunks[n - 1]["doc_id"], "page": chunks[n - 1]["page"]}
-            for n in used
+            for n in numbers
         ]
         if answerable
         else [],
         "retrieved": [f"{c['doc_id']} p{c['page']}" for c in chunks],
-        "raw_reply": response.text,
+        "raw_reply": text,
     }
 
 
+def answer_stream(question, k=TOP_K):
+    # Yields ("token", text) pieces as Gemini writes, then ("done", result)
+    chunks = _search()(question, k)
+    stream = _client().models.generate_content_stream(
+        model=MODEL,
+        contents=build_prompt(question, chunks),
+        config=types.GenerateContentConfig(system_instruction=SYSTEM, temperature=0),
+    )
+    parts = []
+    for piece in stream:
+        if piece.text:
+            parts.append(piece.text)
+            yield "token", piece.text
+    yield "done", finish(question, chunks, "".join(parts))
+
+
+def answer(question, k=TOP_K):
+    # Same as the stream, but waits and returns only the final result
+    result = None
+    for kind, value in answer_stream(question, k):
+        if kind == "done":
+            result = value
+    return result
+
+
 if __name__ == "__main__":
-    result = answer(" ".join(sys.argv[1:]))
-    print(json.dumps(result, indent=2, ensure_ascii=False))
+    print(json.dumps(answer(" ".join(sys.argv[1:])), indent=2, ensure_ascii=False))

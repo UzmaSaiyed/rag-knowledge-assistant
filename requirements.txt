@@ -6,3 +6,6 @@ pgvector
 sentence-transformers
 langchain-text-splitters
 rank-bm25
+google-genai
+fastapi
+uvicorn
