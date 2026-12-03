@@ -54,6 +54,7 @@ def main():
     parser.add_argument("--method", default="vector", choices=list(METHODS))
     parser.add_argument("--split", default="dev", choices=["dev", "test"])
     parser.add_argument("--final", action="store_true", help="needed to use the test split")
+    parser.add_argument("--name", default=None, help="name for the saved result file")
     args = parser.parse_args()
 
     # The test questions are only for the final numbers
@@ -119,7 +120,7 @@ def main():
 
     # Save everything, so every number in the README comes from a file
     out = {
-        "method": args.method,
+        "method": args.name or args.method,
         "split": args.split,
         "settings": {
             "embed_model": EMBED_MODEL,
@@ -136,7 +137,7 @@ def main():
         "questions": results,
     }
     Path("results").mkdir(exist_ok=True)
-    path = Path("results") / f"retrieval_{args.method}_{args.split}.json"
+    path = Path("results") / f"retrieval_{args.name or args.method}_{args.split}.json"
     path.write_text(json.dumps(out, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"\nSaved {path}")
 

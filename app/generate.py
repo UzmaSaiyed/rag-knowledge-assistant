@@ -7,10 +7,10 @@ import sys
 from google import genai
 from google.genai import types
 
-from app.retrieval import build_hybrid_search
+from app.retrieval import build_hybrid_rerank_search
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-TOP_K = 5
+TOP_K = int(os.getenv("TOP_K", "8"))
 NO_ANSWER = "I don't know based on the documents I have."
 
 SYSTEM = (
@@ -34,7 +34,7 @@ def build_prompt(question, chunks):
 
 def answer(question, k=TOP_K):
     if "search" not in _shared:
-        _shared["search"] = build_hybrid_search()
+        _shared["search"] = build_hybrid_rerank_search()
         _shared["client"] = genai.Client()  # reads GEMINI_API_KEY from the shell
 
     chunks = _shared["search"](question, k)
