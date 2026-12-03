@@ -5,3 +5,5 @@ data/pdfs/
 mlruns/
 *.pyc
 data/text/
+mlflow.db
+mlruns/

@@ -8,11 +8,18 @@ import sys
 from google import genai
 from google.genai import types
 
-from app.retrieval import build_hybrid_rerank_search
+from app.retrieval import build_hybrid_rerank_search, build_hybrid_search, build_vector_search
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TOP_K = int(os.getenv("TOP_K", "8"))
+METHOD = os.getenv("SEARCH_METHOD", "hybrid_rerank")
 NO_ANSWER = "I don't know based on the documents I have."
+
+BUILDERS = {
+    "vector": build_vector_search,
+    "hybrid": build_hybrid_search,
+    "hybrid_rerank": build_hybrid_rerank_search,
+}
 
 SYSTEM = (
     "You answer questions using only the numbered sources you are given. "
@@ -24,10 +31,11 @@ SYSTEM = (
 _shared = {}
 
 
-def _search():
-    if "search" not in _shared:
-        _shared["search"] = build_hybrid_rerank_search()
-    return _shared["search"]
+def _search(method):
+    key = f"search_{method}"
+    if key not in _shared:
+        _shared[key] = BUILDERS[method]()
+    return _shared[key]
 
 
 def _client():
@@ -66,7 +74,12 @@ def finish(question, chunks, text):
         "answerable": answerable,
         "answer": text if answerable else NO_ANSWER,
         "citations": [
-            {"n": n, "doc_id": chunks[n - 1]["doc_id"], "page": chunks[n - 1]["page"]}
+            {
+                "n": n,
+                "doc_id": chunks[n - 1]["doc_id"],
+                "page": chunks[n - 1]["page"],
+                "text": chunks[n - 1]["text"],
+            }
             for n in numbers
         ]
         if answerable
@@ -76,9 +89,9 @@ def finish(question, chunks, text):
     }
 
 
-def answer_stream(question, k=TOP_K):
+def answer_stream(question, k=TOP_K, method=METHOD):
     # Yields ("token", text) pieces as Gemini writes, then ("done", result)
-    chunks = _search()(question, k)
+    chunks = _search(method)(question, k)
     stream = _client().models.generate_content_stream(
         model=MODEL,
         contents=build_prompt(question, chunks),
@@ -92,10 +105,10 @@ def answer_stream(question, k=TOP_K):
     yield "done", finish(question, chunks, "".join(parts))
 
 
-def answer(question, k=TOP_K):
+def answer(question, k=TOP_K, method=METHOD):
     # Same as the stream, but waits and returns only the final result
     result = None
-    for kind, value in answer_stream(question, k):
+    for kind, value in answer_stream(question, k, method):
         if kind == "done":
             result = value
     return result
