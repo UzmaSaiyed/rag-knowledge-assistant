@@ -1,3 +1,7 @@
 requests
 pypdf
 pymupdf
+psycopg[binary]
+pgvector
+sentence-transformers
+langchain-text-splitters

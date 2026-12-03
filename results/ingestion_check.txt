@@ -1,0 +1,30 @@
+﻿Total chunks: 1671 | embedding size: 384
+doc       chunks   pages  PDF pages  min  max
+paper01       71      13         13    1   13
+paper02       72      17         17    1   17
+paper03       79      17         17    1   17
+paper04       43       9          9    1    9
+paper05       83      16         16    1   16
+paper06       55      11         11    1   11
+paper07       32       7          7    1    7
+paper08      106      20         20    1   20
+paper09       78      16         16    1   16
+paper10       48      10         10    1   10
+paper11      120      24         24    1   24
+paper12       94      25         25    1   25
+paper13      121      25         25    1   25
+paper14      116      24         24    1   24
+paper15       70      16         16    1   16
+paper16       79      17         17    1   17
+paper17       78      17         17    1   17
+paper18       88      20         20    1   20
+paper19       96      19         19    1   19
+paper20       76      16         16    1   16
+paper21       66      14         14    1   14
+Average chunk length: 904 characters
+Source pages checked for 40 answerable questions
+
+Sample: paper01 page 5 chunk 0
+6773 Training Retriever Top-20 Top-100 NQ TriviaQA WQ TREC SQuAD NQ TriviaQA WQ TREC SQuAD None BM25 59.1 66.9 55.0 70.9 68.8 73.7 76.7 71.1 84.1 80.0 Single DPR 78.4 79.4 73.2 79.8 63.2 85.4 85.0 81.4 89.1 77.2 BM25 + DPR 76.6 79.8 71.0 85.2 71.5 83.8 84.5 80.5 92.7 81.3 Multi DPR 79.4 78.8 75.0 89
+
+All checks passed.

@@ -1,0 +1,19 @@
+# Settings shared by all scripts
+import os
+from pathlib import Path
+
+# Same values as docker-compose.yml (local development only)
+DATABASE_URL = os.environ.get(
+    "DATABASE_URL", "postgresql://rag:rag_local@localhost:5432/rag"
+)
+
+# Embedding model. Can be changed with the EMBED_MODEL environment variable.
+EMBED_MODEL = os.environ.get("EMBED_MODEL", "BAAI/bge-small-en-v1.5")
+
+PDF_DIR = Path("data/pdfs")
+MANIFEST = Path("data/manifest.csv")
+QUESTIONS = Path("data/questions.jsonl")
+
+# Chunk size is counted in characters
+CHUNK_SIZE = 1000
+CHUNK_OVERLAP = 150
