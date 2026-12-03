@@ -1,0 +1,51 @@
+question,answerable,doc_id,page,evidence,split
+"What batch size was used to train the main DPR model, and how many extra BM25 negatives did each question get?",true,paper01,5,with a batch size of 128 and one additional BM25 negative passage per question,dev
+How many documents were put in the input context in the multi-document question answering tests?,true,paper02,5,"input contexts containing 10, 20, and 30 total documents",dev
+Which three qualities of a RAG system does ARES score?,true,paper03,1,"context relevance, answer faithfulness, and answer relevance",dev
+What does the faithfulness metric in RAGAS check about an answer?,true,paper04,3,the answer should be grounded in the given context,dev
+Which model from the BGE family gave the best retrieval scores in these papers?,false,,,,dev
+How does RAGAS decide how relevant a retrieved context is to a question?,true,paper04,4,the LLM extracts a subset of sentences,dev
+What share of the input tokens does BERT hide during pre-training?,true,paper05,4,we mask 15% of all WordPiece,dev
+"How long would plain BERT need to find the most similar pair among 10,000 sentences?",true,paper06,1,(~65 hours) with BERT,dev
+"In the Fusion-in-Decoder model, how does the encoder treat each retrieved passage?",true,paper07,3,processed independently from other passages by the encoder,dev
+"What chunk overlap, in tokens, should be used when splitting PDF documents for a retrieval index?",false,,,,dev
+What does ColBERTv2 use to build its denoised training signal?,true,paper08,2,a cross-encoder and hard-negative mining,dev
+What does HyDE first ask the instruction-following language model to produce for a query?,true,paper09,1,generate a hypothetical document,dev
+Which kind of encoder turns the generated document into a vector in HyDE?,true,paper09,1,"an unsupervised contrastively learned encoder (e.g., Contriever)",dev
+How does query2doc produce the extra text it adds to a query?,true,paper10,1,pseudo-documents by few-shot prompting large language models,dev
+How does the pgvector extension compare with FAISS for nearest neighbour search speed?,false,,,,dev
+Which three datasets does the ALCE benchmark use?,true,paper11,3,We select three datasets (Table 1),dev
+How is citation precision defined in the study of generative search engines?,true,paper12,2,proportion of generated citations that support their associated,dev
+How is the FActScore of a generated text computed?,true,paper13,1,percentage of atomic facts supported by a reliable knowledge source,dev
+"What FActScore values did the paper report for InstructGPT, ChatGPT and PerplexityAI?",true,paper13,2,"FACTSCOREs of 42%, 58% and 71%",dev
+Which defences did the authors test against prompt injection in retrieval-augmented assistants?,false,,,,dev
+Which dataset does FLARE use to test multihop question answering?,true,paper14,6,"We use 2WikiMultihopQA (Ho et al., 2020)",dev
+What is the retrieval stride in In-Context RALM?,true,paper15,4,We refer to s as the retrieval stride,dev
+"Does retrieving more often help language modeling performance, according to the paper?",true,paper15,7,Frequent Retrieval Improves Language Modeling,dev
+Which three domains were used to test RAG-end2end?,true,paper16,1,"COVID-19, News, and Conversations",dev
+How much does reciprocal rank fusion improve recall when merging BM25 and dense results?,false,,,,dev
+About how many responses does the RAGTruth corpus contain?,true,paper17,1,"RAGTruth comprises nearly 18,000",dev
+What is NovelEval and why was it created?,true,paper18,1,we collect a new test set called NovelEval,dev
+What is the Propositionizer?,true,paper19,3,"we finetune a text generation model, which we refer to as the Propositionizer",dev
+What share of lexical matching failures is caused by answers that mean the same thing as the gold answer?,true,paper20,1,more than 50% of lexical matching failures are attributed to,dev
+How should a retrieval system enforce per-user access permissions on enterprise documents?,false,,,,dev
+What does the in-batch negatives trick assume about the mini-batch of questions?,true,paper01,3,Assume that we have B questions in a mini-batch,test
+What shape does model performance take when the position of the relevant passage in the context is changed?,true,paper02,2,distinctive U-shaped performance curve,test
+Which method does ARES use to make its judge scores more accurate and to give confidence intervals?,true,paper03,2,prediction-powered inference (PPI; Angelopoulos et al. 2023),test
+How many parameters does the larger BERT model have?,true,paper05,3,Total Parameters=340M,test
+What hallucination rate did the Mixtral model reach on RAG question answering?,false,,,,test
+Which pooling method does SBERT use by default?,true,paper06,4,pooling strategy is MEAN,test
+How many passages are retrieved per question for both training and testing by default?,true,paper07,4,we retrieve 100 passages,test
+By what factor does ColBERTv2 shrink the space needed by late interaction models?,true,paper08,2,reduce the space footprint of late interaction by 6–10×,test
+By how many points does query2doc raise the MRR@10 of BM25 on the MS MARCO dev set?,true,paper10,3,21.4+3.0,test
+How accurate was Claude 3 at ranking passages in the re-ranking experiments?,false,,,,test
+Why can only 5 passages be placed in the prompt in the summary and snippet settings?,true,paper11,5,"With a 4K context window, we can at most safely fit k = 5 passages",test
+"On average, what share of sentences from the audited generative search engines were fully supported by citations?",true,paper12,1,a mere 51.5% of generated sentences are fully supported by citations,test
+"In FLARE, what happens when the confidence threshold is set to zero?",true,paper14,4,θ = 0 means retrieval is never triggered,test
+How does the BART reader know whether to answer a question or reconstruct a statement?,true,paper16,4,with the use of a control token,test
+Which data protection rules such as GDPR must a RAG system follow when indexing employee records?,false,,,,test
+Which three tasks were used to generate the responses in RAGTruth?,true,paper17,3,"Question Answering, Data-to-text Writing, and News Summarization",test
+"In the sliding window example for re-ranking, what are the window size and the step size?",true,paper18,3,with a window size of 4 and a step size of 2,test
+How does the Dense X paper define a proposition?,true,paper19,1,Propositions are defined as atomic expressions within text,test
+How many training examples are in the public release of Natural Questions?,true,paper21,2,"The public release contains 307,373 training examples",test
+What embedding size does OpenAI's text-embedding-3-large model produce?,false,,,,test
