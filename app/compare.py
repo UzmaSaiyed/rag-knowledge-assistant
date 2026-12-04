@@ -6,10 +6,16 @@ from pathlib import Path
 
 split = sys.argv[1] if len(sys.argv) > 1 else "dev"
 order = ["vector", "bm25", "hybrid", "vector_rerank", "hybrid_rerank", "hybrid_rerank_minilm"]
+# Runs from scripts/chunk_size_sweep.py (names like hybrid_rerank_c500), smallest size first
+sweep = sorted(
+    (p.name[len("retrieval_"): -len(f"_{split}.json")] for p in Path("results").glob(f"retrieval_hybrid_rerank_c*_{split}.json")),
+    key=lambda n: int(n.rsplit("_c", 1)[1]),
+)
+order += sweep
 
 lines = [
-    "| Method | re-ranker | page recall@5 | evidence recall@5 | evidence recall@10 | evidence MRR@10 | avg ms per question |",
-    "|---|---|---|---|---|---|---|",
+    "| Method | chunk size | re-ranker | page recall@5 | evidence recall@5 | evidence recall@10 | evidence MRR@10 | avg ms per question |",
+    "|---|---|---|---|---|---|---|---|",
 ]
 for name in order:
     path = Path("results") / f"retrieval_{name}_{split}.json"
@@ -19,7 +25,7 @@ for name in order:
     m = data["metrics"]
     model = data["settings"]["rerank_model"].split("/")[-1] if "rerank" in name else "-"
     lines.append(
-        f"| {name} | {model} | {m['page_recall@5']} | {m['evidence_recall@5']} | "
+        f"| {name} | {data['settings']['chunk_size']} | {model} | {m['page_recall@5']} | {m['evidence_recall@5']} | "
         f"{m['evidence_recall@10']} | {m['evidence_mrr@10']} | {m['avg_ms']} |"
     )
 

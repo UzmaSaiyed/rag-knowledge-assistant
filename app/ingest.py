@@ -1,12 +1,12 @@
 # Reads every PDF, splits each page into chunks, embeds them, stores them in pgvector
 # Run with: python -m app.ingest
+# The functions here are also used when a user uploads a PDF or Markdown file.
 import csv
 import re
 import time
 
 import pymupdf as fitz
 from langchain_text_splitters import RecursiveCharacterTextSplitter
-from sentence_transformers import SentenceTransformer
 
 from app.config import CHUNK_OVERLAP, CHUNK_SIZE, EMBED_MODEL, MANIFEST, PDF_DIR
 from app.db import connect, create_indexes, create_table
@@ -29,39 +29,72 @@ def clean_page(text):
     return text.strip()
 
 
+def split_markdown(text):
+    # A Markdown file has no pages, so each section (starting at a "#" or "##" heading)
+    # plays the role of a page. Section numbers start at 1.
+    text = text.replace("\x00", "")
+    sections, current = [], []
+    for line in text.splitlines():
+        if re.match(r"#{1,2}\s", line) and "".join(current).strip():
+            sections.append("\n".join(current))
+            current = []
+        current.append(line)
+    if "".join(current).strip():
+        sections.append("\n".join(current))
+    return [re.sub(r"[ \t]+", " ", s).strip() for s in sections]
+
+
+def pdf_pages(source):
+    # source is a file path or the raw bytes of a PDF. Returns the cleaned text of every page.
+    if isinstance(source, (bytes, bytearray)):
+        pdf = fitz.open(stream=bytes(source), filetype="pdf")
+    else:
+        pdf = fitz.open(source)
+    with pdf:
+        return [clean_page(page.get_text()) for page in pdf]
+
+
+def make_chunks(doc_id, title, pages):
+    # pages: list of texts. Page numbers start at 1. A chunk never crosses a page.
+    splitter = RecursiveCharacterTextSplitter(
+        chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
+    )
+    records = []  # (doc_id, title, page, chunk_index, text)
+    pages_read = 0
+    for page_number, text in enumerate(pages, start=1):
+        if not text:
+            continue
+        pages_read += 1
+        index = 0
+        for piece in splitter.split_text(text):
+            if len(piece) < MIN_CHUNK_CHARS:
+                continue
+            records.append((doc_id, title, page_number, index, piece))
+            index += 1
+    return records, pages_read
+
+
 def main():
     start = time.time()
 
     with open(MANIFEST, newline="", encoding="utf-8") as f:
         titles = {r["doc_id"].strip(): r["title"].strip() for r in csv.DictReader(f)}
 
-    splitter = RecursiveCharacterTextSplitter(
-        chunk_size=CHUNK_SIZE, chunk_overlap=CHUNK_OVERLAP
-    )
-
     # Step 1: read pages and cut them into chunks. Each chunk keeps its page number.
-    records = []  # (doc_id, title, page, chunk_index, text)
+    records = []
     pages_read = 0
     for pdf_path in sorted(PDF_DIR.glob("*.pdf")):
         doc_id = pdf_path.stem
-        with fitz.open(pdf_path) as pdf:
-            for page_number, page in enumerate(pdf, start=1):  # first page = 1
-                text = clean_page(page.get_text())
-                if not text:
-                    continue
-                pages_read += 1
-                pieces = splitter.split_text(text)
-                index = 0
-                for piece in pieces:
-                    if len(piece) < MIN_CHUNK_CHARS:
-                        continue
-                    records.append(
-                        (doc_id, titles.get(doc_id, doc_id), page_number, index, piece)
-                    )
-                    index += 1
-    print(f"Read {pages_read} pages, made {len(records)} chunks")
+        doc_records, doc_pages = make_chunks(
+            doc_id, titles.get(doc_id, doc_id), pdf_pages(pdf_path)
+        )
+        records += doc_records
+        pages_read += doc_pages
+    print(f"Read {pages_read} pages, made {len(records)} chunks (chunk size {CHUNK_SIZE})")
 
     # Step 2: turn every chunk into a vector
+    from sentence_transformers import SentenceTransformer  # slow import, only needed here
+
     print(f"Loading embedding model: {EMBED_MODEL}")
     model = SentenceTransformer(EMBED_MODEL)
     dim = model.get_sentence_embedding_dimension()

@@ -2,7 +2,6 @@
 import re
 
 from rank_bm25 import BM25Okapi
-from sentence_transformers import CrossEncoder, SentenceTransformer
 
 from app.config import EMBED_MODEL, RERANK_MODEL, RERANK_POOL
 
@@ -31,8 +30,22 @@ def _conn():
 
 def _model():
     if "model" not in _shared:
+        from sentence_transformers import SentenceTransformer  # slow import, loaded when first needed
+
         _shared["model"] = SentenceTransformer(EMBED_MODEL)
     return _shared["model"]
+
+
+def reset_index():
+    # Called after an upload or delete: the keyword index is rebuilt on the next search
+    _shared.pop("bm25", None)
+    _shared.pop("chunks", None)
+    try:
+        from app import generate
+
+        generate._shared.pop("titles", None)
+    except ImportError:
+        pass
 
 
 def tokenize(text):
@@ -122,6 +135,8 @@ def build_hybrid_search():
 
 def _reranker():
     if "reranker" not in _shared:
+        from sentence_transformers import CrossEncoder
+
         _shared["reranker"] = CrossEncoder(RERANK_MODEL, max_length=512)
     return _shared["reranker"]
 

@@ -2,8 +2,8 @@
 __pycache__/
 .env
 data/pdfs/
-mlruns/
-*.pyc
 data/text/
-mlflow.db
 mlruns/
+mlflow.db
+*.pyc
+.pytest_cache/

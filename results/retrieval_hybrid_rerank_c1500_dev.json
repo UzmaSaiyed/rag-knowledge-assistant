@@ -1,0 +1,338 @@
+{
+  "method": "hybrid_rerank_c1500",
+  "split": "dev",
+  "settings": {
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "chunk_size": 1500,
+    "chunk_overlap": 225,
+    "k": 10,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "candidates": 50,
+    "rrf_k": 60,
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rerank_pool": 30
+  },
+  "metrics": {
+    "page_recall@5": 0.792,
+    "page_recall@10": 0.917,
+    "page_mrr@10": 0.554,
+    "evidence_recall@5": 0.625,
+    "evidence_recall@10": 0.75,
+    "evidence_mrr@10": 0.341,
+    "avg_ms": 1683.2
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "What batch size was used to train the main DPR model, and how many extra BM25 negatives did each question get?",
+      "gold": "paper01 p5",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 1746.8,
+      "top3": [
+        "paper01 p5",
+        "paper01 p12",
+        "paper01 p6"
+      ]
+    },
+    {
+      "id": "q002",
+      "question": "How many documents were put in the input context in the multi-document question answering tests?",
+      "gold": "paper02 p5",
+      "page_rank": 3,
+      "evidence_rank": 5,
+      "ms": 1494.0,
+      "top3": [
+        "paper02 p4",
+        "paper02 p4",
+        "paper02 p5"
+      ]
+    },
+    {
+      "id": "q003",
+      "question": "Which three qualities of a RAG system does ARES score?",
+      "gold": "paper03 p1",
+      "page_rank": 1,
+      "evidence_rank": 2,
+      "ms": 1835.6,
+      "top3": [
+        "paper03 p1",
+        "paper03 p2",
+        "paper03 p8"
+      ]
+    },
+    {
+      "id": "q004",
+      "question": "What does the faithfulness metric in RAGAS check about an answer?",
+      "gold": "paper04 p3",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 1722.9,
+      "top3": [
+        "paper04 p6",
+        "paper04 p3",
+        "paper04 p7"
+      ]
+    },
+    {
+      "id": "q006",
+      "question": "How does RAGAS decide how relevant a retrieved context is to a question?",
+      "gold": "paper04 p4",
+      "page_rank": null,
+      "evidence_rank": null,
+      "ms": 1251.6,
+      "top3": [
+        "paper04 p3",
+        "paper03 p1",
+        "paper16 p1"
+      ]
+    },
+    {
+      "id": "q007",
+      "question": "What share of the input tokens does BERT hide during pre-training?",
+      "gold": "paper05 p4",
+      "page_rank": 1,
+      "evidence_rank": null,
+      "ms": 1461.0,
+      "top3": [
+        "paper05 p4",
+        "paper05 p1",
+        "paper05 p4"
+      ]
+    },
+    {
+      "id": "q008",
+      "question": "How long would plain BERT need to find the most similar pair among 10,000 sentences?",
+      "gold": "paper06 p1",
+      "page_rank": 1,
+      "evidence_rank": 2,
+      "ms": 1536.5,
+      "top3": [
+        "paper06 p1",
+        "paper06 p2",
+        "paper06 p1"
+      ]
+    },
+    {
+      "id": "q009",
+      "question": "In the Fusion-in-Decoder model, how does the encoder treat each retrieved passage?",
+      "gold": "paper07 p3",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 1822.2,
+      "top3": [
+        "paper07 p2",
+        "paper07 p3",
+        "paper07 p3"
+      ]
+    },
+    {
+      "id": "q011",
+      "question": "What does ColBERTv2 use to build its denoised training signal?",
+      "gold": "paper08 p2",
+      "page_rank": 3,
+      "evidence_rank": 3,
+      "ms": 1713.1,
+      "top3": [
+        "paper08 p4",
+        "paper08 p7",
+        "paper08 p2"
+      ]
+    },
+    {
+      "id": "q012",
+      "question": "What does HyDE first ask the instruction-following language model to produce for a query?",
+      "gold": "paper09 p1",
+      "page_rank": null,
+      "evidence_rank": null,
+      "ms": 1829.2,
+      "top3": [
+        "paper09 p2",
+        "paper09 p5",
+        "paper18 p13"
+      ]
+    },
+    {
+      "id": "q013",
+      "question": "Which kind of encoder turns the generated document into a vector in HyDE?",
+      "gold": "paper09 p1",
+      "page_rank": 4,
+      "evidence_rank": null,
+      "ms": 1674.9,
+      "top3": [
+        "paper09 p8",
+        "paper09 p2",
+        "paper09 p8"
+      ]
+    },
+    {
+      "id": "q014",
+      "question": "How does query2doc produce the extra text it adds to a query?",
+      "gold": "paper10 p1",
+      "page_rank": 1,
+      "evidence_rank": 2,
+      "ms": 1722.9,
+      "top3": [
+        "paper10 p1",
+        "paper10 p1",
+        "paper10 p2"
+      ]
+    },
+    {
+      "id": "q016",
+      "question": "Which three datasets does the ALCE benchmark use?",
+      "gold": "paper11 p3",
+      "page_rank": 5,
+      "evidence_rank": null,
+      "ms": 1733.0,
+      "top3": [
+        "paper11 p2",
+        "paper06 p4",
+        "paper10 p3"
+      ]
+    },
+    {
+      "id": "q017",
+      "question": "How is citation precision defined in the study of generative search engines?",
+      "gold": "paper12 p2",
+      "page_rank": 1,
+      "evidence_rank": 10,
+      "ms": 1663.4,
+      "top3": [
+        "paper12 p2",
+        "paper12 p2",
+        "paper12 p9"
+      ]
+    },
+    {
+      "id": "q018",
+      "question": "How is the FActScore of a generated text computed?",
+      "gold": "paper13 p1",
+      "page_rank": 6,
+      "evidence_rank": 6,
+      "ms": 2116.0,
+      "top3": [
+        "paper13 p3",
+        "paper04 p2",
+        "paper04 p2"
+      ]
+    },
+    {
+      "id": "q019",
+      "question": "What FActScore values did the paper report for InstructGPT, ChatGPT and PerplexityAI?",
+      "gold": "paper13 p2",
+      "page_rank": 7,
+      "evidence_rank": 7,
+      "ms": 1801.6,
+      "top3": [
+        "paper13 p4",
+        "paper13 p1",
+        "paper13 p22"
+      ]
+    },
+    {
+      "id": "q021",
+      "question": "Which dataset does FLARE use to test multihop question answering?",
+      "gold": "paper14 p6",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 1811.4,
+      "top3": [
+        "paper14 p6",
+        "paper14 p3",
+        "paper14 p1"
+      ]
+    },
+    {
+      "id": "q022",
+      "question": "What is the retrieval stride in In-Context RALM?",
+      "gold": "paper15 p4",
+      "page_rank": 1,
+      "evidence_rank": 4,
+      "ms": 1547.9,
+      "top3": [
+        "paper15 p4",
+        "paper15 p7",
+        "paper15 p1"
+      ]
+    },
+    {
+      "id": "q023",
+      "question": "Does retrieving more often help language modeling performance, according to the paper?",
+      "gold": "paper15 p7",
+      "page_rank": 9,
+      "evidence_rank": null,
+      "ms": 1331.3,
+      "top3": [
+        "paper02 p10",
+        "paper07 p1",
+        "paper07 p1"
+      ]
+    },
+    {
+      "id": "q024",
+      "question": "Which three domains were used to test RAG-end2end?",
+      "gold": "paper16 p1",
+      "page_rank": 4,
+      "evidence_rank": 4,
+      "ms": 1865.4,
+      "top3": [
+        "paper16 p8",
+        "paper16 p10",
+        "paper16 p10"
+      ]
+    },
+    {
+      "id": "q026",
+      "question": "About how many responses does the RAGTruth corpus contain?",
+      "gold": "paper17 p1",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 1977.8,
+      "top3": [
+        "paper17 p5",
+        "paper17 p1",
+        "paper17 p2"
+      ]
+    },
+    {
+      "id": "q027",
+      "question": "What is NovelEval and why was it created?",
+      "gold": "paper18 p1",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 1812.9,
+      "top3": [
+        "paper18 p5",
+        "paper18 p1",
+        "paper18 p9"
+      ]
+    },
+    {
+      "id": "q028",
+      "question": "What is the Propositionizer?",
+      "gold": "paper19 p3",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 1373.4,
+      "top3": [
+        "paper19 p3",
+        "paper19 p13",
+        "paper19 p14"
+      ]
+    },
+    {
+      "id": "q029",
+      "question": "What share of lexical matching failures is caused by answers that mean the same thing as the gold answer?",
+      "gold": "paper20 p1",
+      "page_rank": 2,
+      "evidence_rank": 4,
+      "ms": 1552.8,
+      "top3": [
+        "paper20 p2",
+        "paper20 p1",
+        "paper20 p7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "settings": {
+    "answers_file": "answers_hybrid_rerank_k8_dev.json",
+    "ragas_judge_model": "gemini-3.5-flash-lite",
+    "ragas_embedding_model": "BAAI/bge-small-en-v1.5",
+    "name": "hybrid_rerank_k8",
+    "split": "dev",
+    "search_method": "hybrid_rerank",
+    "k": 8,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  },
+  "metrics": {
+    "answers_scored": 21,
+    "ragas_faithfulness": 1.0,
+    "ragas_answer_relevancy": 0.912,
+    "faithfulness_scored": 21,
+    "answer_relevancy_scored": 21
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.895
+    },
+    {
+      "id": "q003",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.773
+    },
+    {
+      "id": "q004",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.87
+    },
+    {
+      "id": "q007",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.844
+    },
+    {
+      "id": "q008",
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0
+    },
+    {
+      "id": "q009",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.874
+    },
+    {
+      "id": "q012",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.821
+    },
+    {
+      "id": "q013",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.907
+    },
+    {
+      "id": "q014",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.889
+    },
+    {
+      "id": "q016",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.967
+    },
+    {
+      "id": "q017",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.871
+    },
+    {
+      "id": "q018",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.915
+    },
+    {
+      "id": "q019",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.974
+    },
+    {
+      "id": "q021",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.999
+    },
+    {
+      "id": "q022",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.84
+    },
+    {
+      "id": "q023",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.941
+    },
+    {
+      "id": "q024",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.984
+    },
+    {
+      "id": "q026",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.998
+    },
+    {
+      "id": "q027",
+      "faithfulness": 1.0,
+      "answer_relevancy": 1.0
+    },
+    {
+      "id": "q028",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.929
+    },
+    {
+      "id": "q029",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.866
+    }
+  ]
+}

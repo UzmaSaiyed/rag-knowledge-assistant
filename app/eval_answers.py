@@ -115,6 +115,9 @@ def main():
             "citations": [
                 {"n": c["n"], "doc_id": c["doc_id"], "page": c["page"]} for c in result["citations"]
             ],
+            # Passages Gemini was given; scripts/eval_ragas.py and grade_answers.py read these
+            "contexts": result["contexts"],
+            "cited_text": [c["text"] for c in result["citations"]],
             "citation_correct": None,
             "faithful": None,
             "relevant": None,

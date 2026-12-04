@@ -8,4 +8,5 @@ rank-bm25
 google-genai
 fastapi
 uvicorn
+python-multipart
 pypdf

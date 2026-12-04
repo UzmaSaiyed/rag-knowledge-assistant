@@ -9,6 +9,7 @@ from google import genai
 from google.genai import types
 
 from app.retrieval import build_hybrid_rerank_search, build_hybrid_search, build_vector_search
+from app.config import UPLOAD_PREFIX
 from app.db import connect
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
@@ -83,6 +84,8 @@ def finish(question, chunks, text, search_ms=0):
         "citations": [
             {
                 "n": n,
+                "chunk_id": chunks[n - 1]["id"],
+                "unit": "section" if chunks[n - 1]["doc_id"].startswith(f"{UPLOAD_PREFIX}md_") else "page",
                 "doc_id": chunks[n - 1]["doc_id"],
                 "title": _titles().get(chunks[n - 1]["doc_id"], chunks[n - 1]["doc_id"]),
                 "page": chunks[n - 1]["page"],
@@ -93,6 +96,7 @@ def finish(question, chunks, text, search_ms=0):
         if answerable
         else [],
         "retrieved": [f"{c['doc_id']} p{c['page']}" for c in chunks],
+        "contexts": [c["text"] for c in chunks],  # all passages sent to Gemini (used by the evaluation)
         "raw_reply": text,
         "search_ms": round(search_ms, 1),
     }

@@ -17,5 +17,10 @@ MANIFEST = Path("data/manifest.csv")
 QUESTIONS = Path("data/questions.jsonl")
 
 # Chunk size is counted in characters
-CHUNK_SIZE = 1000
-CHUNK_OVERLAP = 150
+# Both can be changed with environment variables (used by scripts/chunk_size_sweep.py)
+CHUNK_SIZE = int(os.getenv("CHUNK_SIZE", "1000"))
+CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", "150"))
+
+# Uploaded files
+MAX_UPLOAD_MB = 20
+UPLOAD_PREFIX = "upload_"

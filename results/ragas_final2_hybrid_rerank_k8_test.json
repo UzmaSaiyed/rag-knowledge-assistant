@@ -1,0 +1,101 @@
+{
+  "settings": {
+    "answers_file": "answers_final2_hybrid_rerank_k8_test.json",
+    "ragas_judge_model": "gemini-3.5-flash-lite",
+    "ragas_embedding_model": "BAAI/bge-small-en-v1.5",
+    "name": "final2_hybrid_rerank_k8",
+    "split": "test",
+    "search_method": "hybrid_rerank",
+    "k": 8,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  },
+  "metrics": {
+    "answers_scored": 15,
+    "ragas_faithfulness": 1.0,
+    "ragas_answer_relevancy": 0.938,
+    "faithfulness_scored": 15,
+    "answer_relevancy_scored": 15
+  },
+  "questions": [
+    {
+      "id": "q031",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.921
+    },
+    {
+      "id": "q032",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.877
+    },
+    {
+      "id": "q033",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.971
+    },
+    {
+      "id": "q034",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.897
+    },
+    {
+      "id": "q036",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.979
+    },
+    {
+      "id": "q037",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.959
+    },
+    {
+      "id": "q038",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.973
+    },
+    {
+      "id": "q039",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.983
+    },
+    {
+      "id": "q042",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.85
+    },
+    {
+      "id": "q043",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.896
+    },
+    {
+      "id": "q044",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.856
+    },
+    {
+      "id": "q046",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.96
+    },
+    {
+      "id": "q047",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.96
+    },
+    {
+      "id": "q048",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.994
+    },
+    {
+      "id": "q049",
+      "faithfulness": 1.0,
+      "answer_relevancy": 0.996
+    }
+  ]
+}

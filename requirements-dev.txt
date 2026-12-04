@@ -1,3 +1,8 @@
 -r requirements.txt
 -r ui/requirements.txt
 mlflow
+pytest
+httpx
+ragas==0.4.4
+langchain-google-genai
+langchain-huggingface
