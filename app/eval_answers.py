@@ -121,6 +121,7 @@ def main():
             "judge_reason": None,
             "ttft_ms": round(ttft, 1),
             "total_ms": round(total, 1),
+            "search_ms": result["search_ms"],
         }
         if q["answerable"] and result["answerable"]:
             evidence = squash(q["evidence"])
@@ -146,6 +147,7 @@ def main():
         "faithfulness_rate": rate([r["faithful"] for r in judged]),
         "relevancy_rate": rate([r["relevant"] for r in judged]),
         "avg_ttft_ms": average([r["ttft_ms"] for r in rows]),
+        "avg_search_ms": average([r["search_ms"] for r in rows]),
         "avg_total_ms": average([r["total_ms"] for r in rows]),
     }
     print(f"\nRun: {args.name} | split: {args.split} | judged answers: {len(judged)}")

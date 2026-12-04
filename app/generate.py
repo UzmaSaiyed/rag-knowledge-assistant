@@ -4,7 +4,7 @@ import json
 import os
 import re
 import sys
-
+import time
 from google import genai
 from google.genai import types
 
@@ -63,7 +63,7 @@ def cited_numbers(text, count):
     return sorted(found)
 
 
-def finish(question, chunks, text):
+def finish(question, chunks, text, search_ms=0):
     text = text.strip()
     numbers = cited_numbers(text, len(chunks))
     refused = text.lower().replace("\u2019", "'").startswith("i don't know")
@@ -86,12 +86,15 @@ def finish(question, chunks, text):
         else [],
         "retrieved": [f"{c['doc_id']} p{c['page']}" for c in chunks],
         "raw_reply": text,
+        "search_ms": round(search_ms, 1),
     }
 
 
 def answer_stream(question, k=TOP_K, method=METHOD):
     # Yields ("token", text) pieces as Gemini writes, then ("done", result)
+    start = time.time()
     chunks = _search(method)(question, k)
+    search_ms = (time.time() - start) * 1000
     stream = _client().models.generate_content_stream(
         model=MODEL,
         contents=build_prompt(question, chunks),
@@ -102,7 +105,7 @@ def answer_stream(question, k=TOP_K, method=METHOD):
         if piece.text:
             parts.append(piece.text)
             yield "token", piece.text
-    yield "done", finish(question, chunks, "".join(parts))
+    yield "done", finish(question, chunks, "".join(parts), search_ms)
 
 
 def answer(question, k=TOP_K, method=METHOD):

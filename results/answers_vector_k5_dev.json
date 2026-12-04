@@ -1,0 +1,663 @@
+{
+  "settings": {
+    "name": "vector_k5",
+    "split": "dev",
+    "search_method": "vector",
+    "k": 5,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "none",
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  },
+  "metrics": {
+    "answerable_questions": 24,
+    "answered_rate_on_answerable": 0.833,
+    "unanswerable_questions": 6,
+    "correct_refusal_rate": 1.0,
+    "citation_correct_rate": 0.45,
+    "faithfulness_rate": 1.0,
+    "relevancy_rate": 1.0,
+    "avg_ttft_ms": 2203.4,
+    "avg_search_ms": 59.7,
+    "avg_total_ms": 2285.2
+  },
+  "questions": [
+    {
+      "id": "q001",
+      "question": "What batch size was used to train the main DPR model, and how many extra BM25 negatives did each question get?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The main experiments were trained using a batch size of 128 and one additional BM25 negative passage per question [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper01",
+          "page": 5
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer correctly states the batch size of 128 and one additional BM25 negative per question, as supported by the cited source.",
+      "ttft_ms": 1727.0,
+      "total_ms": 2571.6,
+      "search_ms": 65.5
+    },
+    {
+      "id": "q002",
+      "question": "How many documents were put in the input context in the multi-document question answering tests?",
+      "gold_answerable": true,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 3776.9,
+      "total_ms": 3837.3,
+      "search_ms": 54.9
+    },
+    {
+      "id": "q003",
+      "question": "Which three qualities of a RAG system does ARES score?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "ARES reports three evaluation scores: context relevance, answer faithfulness, and answer relevance [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper03",
+          "page": 1
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately lists the three qualities of a RAG system scored by ARES based on the provided text.",
+      "ttft_ms": 1213.5,
+      "total_ms": 1278.9,
+      "search_ms": 47.8
+    },
+    {
+      "id": "q004",
+      "question": "What does the faithfulness metric in RAGAS check about an answer?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Faithfulness measures the information consistency of the answer against the given context, checking whether the answer is grounded in the given context to avoid hallucinations [1, 3, 4].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper04",
+          "page": 5
+        },
+        {
+          "n": 3,
+          "doc_id": "paper04",
+          "page": 7
+        },
+        {
+          "n": 4,
+          "doc_id": "paper04",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately describes faithfulness based on the provided sources without making unsupported claims.",
+      "ttft_ms": 6441.1,
+      "total_ms": 6556.3,
+      "search_ms": 51.1
+    },
+    {
+      "id": "q005",
+      "question": "Which model from the BGE family gave the best retrieval scores in these papers?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 7327.3,
+      "total_ms": 7372.0,
+      "search_ms": 30.9
+    },
+    {
+      "id": "q006",
+      "question": "How does RAGAS decide how relevant a retrieved context is to a question?",
+      "gold_answerable": true,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 2308.8,
+      "total_ms": 2386.8,
+      "search_ms": 76.6
+    },
+    {
+      "id": "q007",
+      "question": "What share of the input tokens does BERT hide during pre-training?",
+      "gold_answerable": true,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 3907.9,
+      "total_ms": 3910.9,
+      "search_ms": 69.5
+    },
+    {
+      "id": "q008",
+      "question": "How long would plain BERT need to find the most similar pair among 10,000 sentences?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Plain BERT requires about 65 hours to find the most similar pair in a collection of 10,000 sentences [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper06",
+          "page": 1
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source explicitly states that finding the most similar pair in 10,000 sentences with BERT takes about 65 hours.",
+      "ttft_ms": 1069.5,
+      "total_ms": 1116.9,
+      "search_ms": 77.5
+    },
+    {
+      "id": "q009",
+      "question": "In the Fusion-in-Decoder model, how does the encoder treat each retrieved passage?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "In the Fusion-in-Decoder model, each retrieved passage (along with its title and the question) is processed independently from the other passages by the encoder [2].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper07",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately reflects the cited source stating that each passage, title, and the question are processed independently by the encoder.",
+      "ttft_ms": 1562.4,
+      "total_ms": 1604.9,
+      "search_ms": 75.7
+    },
+    {
+      "id": "q010",
+      "question": "What chunk overlap, in tokens, should be used when splitting PDF documents for a retrieval index?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 1156.0,
+      "total_ms": 1210.0,
+      "search_ms": 74.7
+    },
+    {
+      "id": "q011",
+      "question": "What does ColBERTv2 use to build its denoised training signal?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "ColBERTv2 uses a cross-encoder reranker to score top-k passages retrieved for each training query in order to build its training signal [4].",
+      "citations": [
+        {
+          "n": 4,
+          "doc_id": "paper08",
+          "page": 4
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately describes the use of a cross-encoder reranker to score top-k passages for each training query to build the training signal, as supported by the cited text.",
+      "ttft_ms": 2312.5,
+      "total_ms": 2318.2,
+      "search_ms": 67.7
+    },
+    {
+      "id": "q012",
+      "question": "What does HyDE first ask the instruction-following language model to produce for a query?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "HyDE first asks the instruction-following language model to \"write a document that answers the question\", which is a hypothetical document [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper09",
+          "page": 2
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source explicitly states that the generative model is instructed to \"write a document that answers the question\" as a hypothetical document.",
+      "ttft_ms": 1141.1,
+      "total_ms": 1164.1,
+      "search_ms": 75.1
+    },
+    {
+      "id": "q013",
+      "question": "Which kind of encoder turns the generated document into a vector in HyDE?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "An unsupervised contrastively learned encoder (such as Contriever) turns the generated document into an embedding vector in HyDE [1, 3].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper09",
+          "page": 1
+        },
+        {
+          "n": 3,
+          "doc_id": "paper09",
+          "page": 2
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately states that an unsupervised contrastively learned encoder turns the generated document into a vector in HyDE, as supported by the text.",
+      "ttft_ms": 1018.7,
+      "total_ms": 1088.8,
+      "search_ms": 74.1
+    },
+    {
+      "id": "q014",
+      "question": "How does query2doc produce the extra text it adds to a query?",
+      "gold_answerable": true,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 4315.7,
+      "total_ms": 4317.7,
+      "search_ms": 70.5
+    },
+    {
+      "id": "q015",
+      "question": "How does the pgvector extension compare with FAISS for nearest neighbour search speed?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 1218.1,
+      "total_ms": 1262.8,
+      "search_ms": 63.2
+    },
+    {
+      "id": "q016",
+      "question": "Which three datasets does the ALCE benchmark use?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The ALCE benchmark uses three datasets: ASQA, QAMPARI, and ELI5 [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper11",
+          "page": 2
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer correctly identifies the three datasets used by the ALCE benchmark as stated in the source.",
+      "ttft_ms": 997.8,
+      "total_ms": 1033.0,
+      "search_ms": 67.0
+    },
+    {
+      "id": "q017",
+      "question": "How is citation precision defined in the study of generative search engines?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Citation precision is defined as the proportion of generated citations that fully support their associated statements [2, 5].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper12",
+          "page": 2
+        },
+        {
+          "n": 5,
+          "doc_id": "paper12",
+          "page": 2
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately defines citation precision using the provided sources.",
+      "ttft_ms": 2882.3,
+      "total_ms": 2885.4,
+      "search_ms": 65.1
+    },
+    {
+      "id": "q018",
+      "question": "How is the FActScore of a generated text computed?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "FACTSCORE is computed by breaking a generation down into a series of atomic facts and calculating the fraction of those facts that are supported by a given knowledge source [4].",
+      "citations": [
+        {
+          "n": 4,
+          "doc_id": "paper13",
+          "page": 9
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately summarizes the definition of FActScore as stated in the cited source.",
+      "ttft_ms": 1269.4,
+      "total_ms": 1373.4,
+      "search_ms": 92.5
+    },
+    {
+      "id": "q019",
+      "question": "What FActScore values did the paper report for InstructGPT, ChatGPT and PerplexityAI?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "InstructGPT, ChatGPT, and PerplexityAI achieve FACTSCOREs of 42.5%, 58.3% (or approximately 58%), and 71.5%, respectively [1, 2].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper13",
+          "page": 4
+        },
+        {
+          "n": 2,
+          "doc_id": "paper13",
+          "page": 9
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately reports the FActScore values for InstructGPT, ChatGPT, and PerplexityAI as stated in the cited sources.",
+      "ttft_ms": 1139.9,
+      "total_ms": 1287.1,
+      "search_ms": 41.2
+    },
+    {
+      "id": "q020",
+      "question": "Which defences did the authors test against prompt injection in retrieval-augmented assistants?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 4629.5,
+      "total_ms": 4631.5,
+      "search_ms": 40.2
+    },
+    {
+      "id": "q021",
+      "question": "Which dataset does FLARE use to test multihop question answering?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "FLARE uses 2WikiMultihopQA to test multihop question answering [1, 5].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper14",
+          "page": 6
+        },
+        {
+          "n": 5,
+          "doc_id": "paper14",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The sources explicitly state that FLARE is evaluated on 2WikiMultihopQA for multihop QA.",
+      "ttft_ms": 2366.6,
+      "total_ms": 2390.7,
+      "search_ms": 46.5
+    },
+    {
+      "id": "q022",
+      "question": "What is the retrieval stride in In-Context RALM?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The retrieval stride, denoted as $s$, is the number of tokens between consecutive retrieval operations (where $s > 1$) [1, 3]. It represents how often a retrieval operation occurs during generation, acting as a tradeoff between runtime and performance [1, 2].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper15",
+          "page": 4
+        },
+        {
+          "n": 2,
+          "doc_id": "paper15",
+          "page": 4
+        },
+        {
+          "n": 3,
+          "doc_id": "paper15",
+          "page": 7
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately describes the retrieval stride and its function based on the provided sources.",
+      "ttft_ms": 2453.4,
+      "total_ms": 2655.9,
+      "search_ms": 39.7
+    },
+    {
+      "id": "q023",
+      "question": "Does retrieving more often help language modeling performance, according to the paper?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Yes, language modeling performance improved as the retrieval operation became more frequent [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper15",
+          "page": 7
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The cited text explicitly states that language modeling performance improved as the retrieval operation became more frequent.",
+      "ttft_ms": 1664.7,
+      "total_ms": 1668.0,
+      "search_ms": 38.3
+    },
+    {
+      "id": "q024",
+      "question": "Which three domains were used to test RAG-end2end?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Based on the provided documents, the three domains tested are COVID-19, News, and Conversation [3, 5].",
+      "citations": [
+        {
+          "n": 3,
+          "doc_id": "paper16",
+          "page": 8
+        },
+        {
+          "n": 5,
+          "doc_id": "paper16",
+          "page": 10
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer correctly identifies the three domains (COVID-19, News, and Conversation) tested in the sources.",
+      "ttft_ms": 835.7,
+      "total_ms": 934.0,
+      "search_ms": 31.0
+    },
+    {
+      "id": "q025",
+      "question": "How much does reciprocal rank fusion improve recall when merging BM25 and dense results?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 1346.4,
+      "total_ms": 1348.4,
+      "search_ms": 42.7
+    },
+    {
+      "id": "q026",
+      "question": "About how many responses does the RAGTruth corpus contain?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The RAGTruth corpus contains a total of 17,790 responses [2].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper17",
+          "page": 6
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The sources show an overall response count of 17,790 for the RAGTruth corpus.",
+      "ttft_ms": 1243.3,
+      "total_ms": 1357.7,
+      "search_ms": 39.9
+    },
+    {
+      "id": "q027",
+      "question": "What is NovelEval and why was it created?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "NovelEval is a new test set containing 21 novel questions and 420 passages that GPT-4 had not learned [3, 5]. It was suggested and created to assess Large Language Models (LLMs) on unknown knowledge and to address concerns regarding data contamination [5].",
+      "citations": [
+        {
+          "n": 3,
+          "doc_id": "paper18",
+          "page": 6
+        },
+        {
+          "n": 5,
+          "doc_id": "paper18",
+          "page": 2
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately describes NovelEval and its purpose based directly on the provided sources.",
+      "ttft_ms": 1346.2,
+      "total_ms": 1391.9,
+      "search_ms": 75.3
+    },
+    {
+      "id": "q028",
+      "question": "What is the Propositionizer?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The Propositionizer is a text generation model that takes a passage as input and generates the list of propositions within the passage [1, 2]. It is trained using a two-step distillation process by fine-tuning a Flan-T5-large model on a seed set of paragraph-to-proposition pairs generated by GPT-4 [1, 3].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper19",
+          "page": 3
+        },
+        {
+          "n": 2,
+          "doc_id": "paper19",
+          "page": 3
+        },
+        {
+          "n": 3,
+          "doc_id": "paper19",
+          "page": 13
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately describes the Propositionizer and its training process using the provided sources.",
+      "ttft_ms": 1144.5,
+      "total_ms": 1245.2,
+      "search_ms": 42.1
+    },
+    {
+      "id": "q029",
+      "question": "What share of lexical matching failures is caused by answers that mean the same thing as the gold answer?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Semantic equivalence accounts for 50.3% of exact-matching failure modes [2, 3].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper20",
+          "page": 7
+        },
+        {
+          "n": 3,
+          "doc_id": "paper20",
+          "page": 7
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The sources explicitly state that semantic equivalence accounts for 50.3% of exact-matching failure modes.",
+      "ttft_ms": 1323.7,
+      "total_ms": 1333.4,
+      "search_ms": 75.4
+    },
+    {
+      "id": "q030",
+      "question": "How should a retrieval system enforce per-user access permissions on enterprise documents?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 962.8,
+      "total_ms": 1023.8,
+      "search_ms": 80.5
+    }
+  ]
+}
