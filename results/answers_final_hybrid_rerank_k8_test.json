@@ -1,0 +1,448 @@
+{
+  "settings": {
+    "name": "final_hybrid_rerank_k8",
+    "split": "test",
+    "search_method": "hybrid_rerank",
+    "k": 8,
+    "gemini_model": "gemini-3.5-flash-lite",
+    "judge_model": "gemini-3.5-flash-lite",
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "chunk_size": 1000,
+    "chunk_overlap": 150
+  },
+  "metrics": {
+    "answerable_questions": 16,
+    "answered_rate_on_answerable": 0.938,
+    "unanswerable_questions": 4,
+    "correct_refusal_rate": 1.0,
+    "citation_correct_rate": 0.867,
+    "faithfulness_rate": 1.0,
+    "relevancy_rate": 1.0,
+    "avg_ttft_ms": 6947.2,
+    "avg_search_ms": 4306.7,
+    "avg_total_ms": 6981.1
+  },
+  "questions": [
+    {
+      "id": "q031",
+      "question": "What does the in-batch negatives trick assume about the mini-batch of questions?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The in-batch negatives trick assumes that there are $B$ questions in a mini-batch, and each question is associated with a relevant passage [2].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper01",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately reflects the assumption stated in the source text for the in-batch negatives trick.",
+      "ttft_ms": 6202.3,
+      "total_ms": 6244.0,
+      "search_ms": 3790.5
+    },
+    {
+      "id": "q032",
+      "question": "What shape does model performance take when the position of the relevant passage in the context is changed?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "When the position of the relevant passage in the context is changed, model performance takes a U-shaped curve, where performance is highest at the beginning or end of the input context and significantly degrades in the middle [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper02",
+          "page": 2
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately reflects the U-shaped performance curve described in the cited source when the position of the passage is changed.",
+      "ttft_ms": 6568.5,
+      "total_ms": 6659.7,
+      "search_ms": 3228.9
+    },
+    {
+      "id": "q033",
+      "question": "Which method does ARES use to make its judge scores more accurate and to give confidence intervals?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "ARES uses prediction-powered inference (PPI) to improve model-based evaluation accuracy and provide statistical confidence intervals for RAG scoring [2].",
+      "citations": [
+        {
+          "n": 2,
+          "doc_id": "paper03",
+          "page": 2
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately states that ARES uses prediction-powered inference (PPI) based on the cited source.",
+      "ttft_ms": 8717.1,
+      "total_ms": 8764.9,
+      "search_ms": 6613.3
+    },
+    {
+      "id": "q034",
+      "question": "How many parameters does the larger BERT model have?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The BERTLARGE model contains 340M parameters [1, 2].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper05",
+          "page": 8
+        },
+        {
+          "n": 2,
+          "doc_id": "paper05",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The sources explicitly state that BERTLARGE contains 340M parameters.",
+      "ttft_ms": 6777.7,
+      "total_ms": 6780.3,
+      "search_ms": 4046.3
+    },
+    {
+      "id": "q035",
+      "question": "What hallucination rate did the Mixtral model reach on RAG question answering?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 8822.9,
+      "total_ms": 8824.9,
+      "search_ms": 5089.6
+    },
+    {
+      "id": "q036",
+      "question": "Which pooling method does SBERT use by default?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The default pooling strategy for SBERT is MEAN [1, 2].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper06",
+          "page": 3
+        },
+        {
+          "n": 2,
+          "doc_id": "paper06",
+          "page": 4
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The sources explicitly state that the default pooling strategy is MEAN.",
+      "ttft_ms": 5849.7,
+      "total_ms": 5852.7,
+      "search_ms": 4652.3
+    },
+    {
+      "id": "q037",
+      "question": "How many passages are retrieved per question for both training and testing by default?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "For both training and testing, 100 passages are retrieved by default, unless stated otherwise [3].",
+      "citations": [
+        {
+          "n": 3,
+          "doc_id": "paper07",
+          "page": 4
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The cited source explicitly states that for both training and testing, 100 passages are retrieved by default.",
+      "ttft_ms": 4929.4,
+      "total_ms": 4933.6,
+      "search_ms": 3489.0
+    },
+    {
+      "id": "q038",
+      "question": "By what factor does ColBERTv2 shrink the space needed by late interaction models?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "ColBERTv2 reduces the space footprint of late interaction models by a factor of 6–10× [1, 3].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper08",
+          "page": 1
+        },
+        {
+          "n": 3,
+          "doc_id": "paper08",
+          "page": 2
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately states the reduction factor supported by both cited sources.",
+      "ttft_ms": 5340.0,
+      "total_ms": 5342.6,
+      "search_ms": 4150.4
+    },
+    {
+      "id": "q039",
+      "question": "By how many points does query2doc raise the MRR@10 of BM25 on the MS MARCO dev set?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Query2doc raises the MRR@10 of BM25 on the MS MARCO dev set by 3.0 points [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper10",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source table clearly shows an increase of 3.0 points in MRR@10 for BM25 with query2doc on the MS MARCO dev set.",
+      "ttft_ms": 10359.0,
+      "total_ms": 10417.7,
+      "search_ms": 6660.0
+    },
+    {
+      "id": "q040",
+      "question": "How accurate was Claude 3 at ranking passages in the re-ranking experiments?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 6419.7,
+      "total_ms": 6422.8,
+      "search_ms": 5409.5
+    },
+    {
+      "id": "q041",
+      "question": "Why can only 5 passages be placed in the prompt in the summary and snippet settings?",
+      "gold_answerable": true,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 13573.5,
+      "total_ms": 13576.5,
+      "search_ms": 5663.6
+    },
+    {
+      "id": "q042",
+      "question": "On average, what share of sentences from the audited generative search engines were fully supported by citations?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "On average, 51.5% of generated sentences are fully supported by citations [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper12",
+          "page": 1
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source explicitly states that on average, 51.5% of generated sentences are fully supported by citations.",
+      "ttft_ms": 4416.8,
+      "total_ms": 4418.8,
+      "search_ms": 3121.1
+    },
+    {
+      "id": "q043",
+      "question": "In FLARE, what happens when the confidence threshold is set to zero?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "When the confidence threshold $\\theta$ is set to zero, the method is altered from not retrieving to retrieving every sentence [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper14",
+          "page": 8
+        }
+      ],
+      "citation_correct": false,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately reflects the text which states that adjusting the confidence threshold from 0 to 1 alters the method from retrieving every sentence to not retrieving.",
+      "ttft_ms": 8936.8,
+      "total_ms": 8939.9,
+      "search_ms": 3798.0
+    },
+    {
+      "id": "q044",
+      "question": "How does the BART reader know whether to answer a question or reconstruct a statement?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The BART reader uses a control token to differentiate between the answer generation task and the statement reconstruction task [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper16",
+          "page": 4
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source explicitly states that the BART reader uses a control token to differentiate between the answer generation task and the statement reconstruction task.",
+      "ttft_ms": 5750.4,
+      "total_ms": 5754.4,
+      "search_ms": 3914.3
+    },
+    {
+      "id": "q045",
+      "question": "Which data protection rules such as GDPR must a RAG system follow when indexing employee records?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 5542.1,
+      "total_ms": 5545.1,
+      "search_ms": 3976.6
+    },
+    {
+      "id": "q046",
+      "question": "Which three tasks were used to generate the responses in RAGTruth?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The three generation tasks selected for response generation in RAGTruth are Question Answering, Data-to-text Writing, and News Summarization [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper17",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately identifies the three tasks listed in the cited source.",
+      "ttft_ms": 6159.4,
+      "total_ms": 6162.1,
+      "search_ms": 4842.0
+    },
+    {
+      "id": "q047",
+      "question": "In the sliding window example for re-ranking, what are the window size and the step size?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "In the sliding window example for re-ranking, the window size is 4 and the step size is 2 [1].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper18",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The source explicitly states a window size of 4 and a step size of 2 for the sliding window example.",
+      "ttft_ms": 5957.5,
+      "total_ms": 5960.6,
+      "search_ms": 3713.2
+    },
+    {
+      "id": "q048",
+      "question": "How does the Dense X paper define a proposition?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "Propositions are defined as atomic expressions within text, where each encapsulates a distinct factoid and is presented in a concise, self-contained natural language format [1, 2]. They represent atomic expressions of meanings in text based on three principles: \n1. Each proposition corresponds to a distinct piece of meaning in text, and the composition of all propositions represents the semantics of the entire text [5]. \n2. A proposition is minimal and cannot be further split into separate propositions [5]. \n3. A proposition is contextualized and self-contained, including all necessary context from the text (such as coreference) to interpret its meaning [5].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper19",
+          "page": 2
+        },
+        {
+          "n": 2,
+          "doc_id": "paper19",
+          "page": 1
+        },
+        {
+          "n": 5,
+          "doc_id": "paper19",
+          "page": 3
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The answer accurately uses the cited sources to define a proposition and its three principles.",
+      "ttft_ms": 7749.9,
+      "total_ms": 8076.5,
+      "search_ms": 3351.1
+    },
+    {
+      "id": "q049",
+      "question": "How many training examples are in the public release of Natural Questions?",
+      "gold_answerable": true,
+      "answered": true,
+      "answer": "The public release of Natural Questions contains 307,373 training examples [1, 2].",
+      "citations": [
+        {
+          "n": 1,
+          "doc_id": "paper21",
+          "page": 2
+        },
+        {
+          "n": 2,
+          "doc_id": "paper21",
+          "page": 2
+        }
+      ],
+      "citation_correct": true,
+      "faithful": true,
+      "relevant": true,
+      "judge_reason": "The cited sources explicitly state that the public release contains 307,373 training examples.",
+      "ttft_ms": 5339.7,
+      "total_ms": 5412.0,
+      "search_ms": 2258.0
+    },
+    {
+      "id": "q050",
+      "question": "What embedding size does OpenAI's text-embedding-3-large model produce?",
+      "gold_answerable": false,
+      "answered": false,
+      "answer": "I don't know based on the documents I have.",
+      "citations": [],
+      "citation_correct": null,
+      "faithful": null,
+      "relevant": null,
+      "judge_reason": null,
+      "ttft_ms": 5531.6,
+      "total_ms": 5533.5,
+      "search_ms": 4365.7
+    }
+  ]
+}

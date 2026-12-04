@@ -1,0 +1,234 @@
+{
+  "method": "hybrid_rerank",
+  "split": "test",
+  "settings": {
+    "embed_model": "BAAI/bge-small-en-v1.5",
+    "chunk_size": 1000,
+    "chunk_overlap": 150,
+    "k": 10,
+    "query_prefix": "Represent this sentence for searching relevant passages: ",
+    "candidates": 50,
+    "rrf_k": 60,
+    "rerank_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "rerank_pool": 30
+  },
+  "metrics": {
+    "page_recall@5": 0.938,
+    "page_recall@10": 1.0,
+    "page_mrr@10": 0.707,
+    "evidence_recall@5": 0.938,
+    "evidence_recall@10": 0.938,
+    "evidence_mrr@10": 0.729,
+    "avg_ms": 4321.9
+  },
+  "questions": [
+    {
+      "id": "q031",
+      "question": "What does the in-batch negatives trick assume about the mini-batch of questions?",
+      "gold": "paper01 p3",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 3334.6,
+      "top3": [
+        "paper01 p4",
+        "paper01 p3",
+        "paper01 p6"
+      ]
+    },
+    {
+      "id": "q032",
+      "question": "What shape does model performance take when the position of the relevant passage in the context is changed?",
+      "gold": "paper02 p2",
+      "page_rank": 1,
+      "evidence_rank": 2,
+      "ms": 3072.1,
+      "top3": [
+        "paper02 p2",
+        "paper02 p5",
+        "paper02 p2"
+      ]
+    },
+    {
+      "id": "q033",
+      "question": "Which method does ARES use to make its judge scores more accurate and to give confidence intervals?",
+      "gold": "paper03 p2",
+      "page_rank": 2,
+      "evidence_rank": 1,
+      "ms": 5999.3,
+      "top3": [
+        "paper03 p4",
+        "paper03 p2",
+        "paper03 p1"
+      ]
+    },
+    {
+      "id": "q034",
+      "question": "How many parameters does the larger BERT model have?",
+      "gold": "paper05 p3",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 3500.5,
+      "top3": [
+        "paper05 p8",
+        "paper05 p3",
+        "paper08 p19"
+      ]
+    },
+    {
+      "id": "q036",
+      "question": "Which pooling method does SBERT use by default?",
+      "gold": "paper06 p4",
+      "page_rank": 2,
+      "evidence_rank": 2,
+      "ms": 4776.3,
+      "top3": [
+        "paper06 p3",
+        "paper06 p4",
+        "paper06 p3"
+      ]
+    },
+    {
+      "id": "q037",
+      "question": "How many passages are retrieved per question for both training and testing by default?",
+      "gold": "paper07 p4",
+      "page_rank": 3,
+      "evidence_rank": 3,
+      "ms": 3329.3,
+      "top3": [
+        "paper01 p12",
+        "paper01 p5",
+        "paper07 p4"
+      ]
+    },
+    {
+      "id": "q038",
+      "question": "By what factor does ColBERTv2 shrink the space needed by late interaction models?",
+      "gold": "paper08 p2",
+      "page_rank": 3,
+      "evidence_rank": 3,
+      "ms": 4089.1,
+      "top3": [
+        "paper08 p1",
+        "paper08 p4",
+        "paper08 p2"
+      ]
+    },
+    {
+      "id": "q039",
+      "question": "By how many points does query2doc raise the MRR@10 of BM25 on the MS MARCO dev set?",
+      "gold": "paper10 p3",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 6644.0,
+      "top3": [
+        "paper10 p3",
+        "paper08 p7",
+        "paper08 p16"
+      ]
+    },
+    {
+      "id": "q041",
+      "question": "Why can only 5 passages be placed in the prompt in the summary and snippet settings?",
+      "gold": "paper11 p5",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 5694.1,
+      "top3": [
+        "paper11 p5",
+        "paper11 p22",
+        "paper04 p2"
+      ]
+    },
+    {
+      "id": "q042",
+      "question": "On average, what share of sentences from the audited generative search engines were fully supported by citations?",
+      "gold": "paper12 p1",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 3273.7,
+      "top3": [
+        "paper12 p1",
+        "paper12 p2",
+        "paper12 p7"
+      ]
+    },
+    {
+      "id": "q043",
+      "question": "In FLARE, what happens when the confidence threshold is set to zero?",
+      "gold": "paper14 p4",
+      "page_rank": 7,
+      "evidence_rank": null,
+      "ms": 3997.3,
+      "top3": [
+        "paper14 p8",
+        "paper14 p9",
+        "paper14 p7"
+      ]
+    },
+    {
+      "id": "q044",
+      "question": "How does the BART reader know whether to answer a question or reconstruct a statement?",
+      "gold": "paper16 p4",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 4175.4,
+      "top3": [
+        "paper16 p4",
+        "paper03 p12",
+        "paper16 p6"
+      ]
+    },
+    {
+      "id": "q046",
+      "question": "Which three tasks were used to generate the responses in RAGTruth?",
+      "gold": "paper17 p3",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 4994.2,
+      "top3": [
+        "paper17 p3",
+        "paper17 p1",
+        "paper17 p6"
+      ]
+    },
+    {
+      "id": "q047",
+      "question": "In the sliding window example for re-ranking, what are the window size and the step size?",
+      "gold": "paper18 p3",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 4283.2,
+      "top3": [
+        "paper18 p3",
+        "paper18 p4",
+        "paper18 p18"
+      ]
+    },
+    {
+      "id": "q048",
+      "question": "How does the Dense X paper define a proposition?",
+      "gold": "paper19 p1",
+      "page_rank": 2,
+      "evidence_rank": 1,
+      "ms": 3808.0,
+      "top3": [
+        "paper19 p2",
+        "paper19 p1",
+        "paper19 p1"
+      ]
+    },
+    {
+      "id": "q049",
+      "question": "How many training examples are in the public release of Natural Questions?",
+      "gold": "paper21 p2",
+      "page_rank": 1,
+      "evidence_rank": 1,
+      "ms": 4179.2,
+      "top3": [
+        "paper21 p2",
+        "paper21 p2",
+        "paper01 p6"
+      ]
+    }
+  ]
+}
