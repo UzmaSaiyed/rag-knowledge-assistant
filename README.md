@@ -65,6 +65,16 @@ I first scored only by page. That made search look better than it was: the BERT 
 
 Hybrid search beat vector alone and BM25 alone. The re-ranker added the most on MRR (0.42 to about 0.55). The small MiniLM re-ranker scored as well as the large one and was about 4 times faster, so it is the default. One question is worth about 4 points on dev, so small gaps between rows are noise.
 
+### Chunk size, dev set (hybrid + MiniLM re-ranker, 24 answerable questions)
+
+| Chunk size | Overlap | Evidence recall@5 | Evidence recall@10 | Evidence MRR@10 |
+|---|---|---|---|---|
+| 500 | 75 | 0.750 | 0.792 | 0.562 |
+| **1000 (used)** | 150 | **0.792** | **0.875** | 0.556 |
+| 1500 | 225 | 0.625 | 0.750 | 0.341 |
+
+1500 is clearly worse. 500 and 1000 are within one question of each other, and 1000 is better at recall@10, so I kept 1000. Smaller chunks can also split an evidence quote in two, which the strict check counts as a miss.
+
 ### Retrieval, test set (16 answerable questions, run once)
 
 | Method | Re-ranker | Page recall@5 | Evidence recall@5 | Evidence recall@10 | Evidence MRR@10 | Time per question |
@@ -85,21 +95,34 @@ Each row runs the whole app: search, Gemini answer, citation check, and an LLM j
 | hybrid + re-ranker | 5 | 19 / 24 | 6 / 6 | 0.737 (14 of 19) |
 | hybrid + re-ranker | 8 | 20 / 24 | 6 / 6 | 0.90 (18 of 20) |
 | same, run again | 8 | 20 / 24 | 6 / 6 | 0.85 (17 of 20) |
+| same, third run (used for RAGAS below) | 8 | 21 / 24 | 6 / 6 | 0.857 (18 of 21) |
 
 "Citation correct" means a cited chunk contains the evidence quote. Better retrieval gives better citations (0.45 to about 0.9), and sending 8 chunks beat sending 5. The two identical runs differ by one question, which shows how much a run changes by chance. This is why the final setup is hybrid + MiniLM re-ranking with 8 chunks.
 
-### Final result, test set (20 questions, run once)
+### Final result, test set (20 questions)
+
+The test split was run twice with the same setup. The second run was only needed to save the passage text for RAGAS and hand grading. The results are the same.
+
+| Measure | Run 1 | Run 2 |
+|---|---|---|
+| Answered answerable questions | 15 of 16 | 15 of 16 |
+| Said "I don't know" on unanswerable questions | 4 of 4 | 4 of 4 |
+| Citation correct (a cited chunk has the evidence) | 13 of 15 (0.867) | 13 of 15 (0.867) |
+| My Gemini judge: faithful / relevant | 15 of 15 / 15 of 15 | 15 of 15 / 15 of 15 |
+| RAGAS faithfulness / answer relevancy | not run | 1.000 / 0.938 (15 answers) |
+| Answers checked by hand | not done | 15 of 15 correct |
+| Time to first word / total | 6.9 s / 7.0 s | 13.9 s / 21.9 s |
+
+The one answerable question that was refused (q041) was refused in both runs. The time differs a lot between runs because Gemini was slower and returned 503 errors on the second day. Search and re-ranking took about 4 s in both.
+
+### RAGAS on the dev answers (21 answers)
 
 | Measure | Result |
 |---|---|
-| Answered answerable questions | 15 of 16 |
-| Said "I don't know" on unanswerable questions | 4 of 4 |
-| Citation correct (a cited chunk has the evidence) | 13 of 15 (0.867) |
-| Judge: faithful to the cited sources | 15 of 15 |
-| Judge: relevant to the question | 15 of 15 |
-| Time to first word / total | 6.9 s / 7.0 s on a laptop CPU |
+| RAGAS faithfulness | 1.000 |
+| RAGAS answer relevancy | 0.912 |
 
-The 7 seconds are about 4.3 s for search and re-ranking on a laptop CPU and about 2.7 s for Gemini and the rest.
+Faithfulness is 1.0 in every run, so changing the setup never "raised" it. What changed with better search is that the cited passages contained the evidence more often (see the citation column above).
 
 All numbers come from the files in `results/`.
 
@@ -107,13 +130,13 @@ All numbers come from the files in `results/`.
 
 - **Small question set.** 50 questions, 16 answerable in the final test. One question moves a score by 4 to 6 points.
 - **I wrote the questions and the evidence quotes.** Some are easy to match by keywords, which helps BM25.
-- **Answer correctness against a gold answer was not measured.** The questions have evidence quotes, not gold answers. Citation correctness is a stand-in for it.
-- **The judge is Gemini grading Gemini,** and it can be too generous. It scored 1.0 for faithfulness and relevancy in every run. I checked it with a test where it saw real answers paired with unrelated sources, and it rejected all 10. That shows it catches clear mismatches, not small errors such as a wrong number in a mostly right answer.
+- **Answer correctness was checked by hand, by me, on 15 answers** (the test run). All 15 were correct. That is one grader and a small sample, and the questions have evidence quotes, not written gold answers.
+- **The judges are Gemini grading Gemini** (my own check and RAGAS), and they can be too generous. Faithfulness was 1.0 in every run. I checked it with a test where it saw real answers paired with unrelated sources, and it rejected all 10. That shows it catches clear mismatches, not small errors such as a wrong number in a mostly right answer.
 - **The page check is generous** (see above), so the evidence numbers are the ones to trust.
 - **One evidence quote per question.** A question can have other valid passages that count as misses.
 - **Text extraction is imperfect.** Tables come out as jumbled text. Line-break hyphens are joined, which can glue a real hyphenated word together.
 - **Some answerable questions are still refused.** On dev, q002 and q006 are search misses, and q011 was refused although the evidence was among the 8 chunks, so the answer prompt is too strict there. Another question was refused in one run and answered in the next.
-- **Speed.** The re-ranker runs on CPU, so a question takes several seconds. A GPU would make it much faster.
+- **Speed.** The re-ranker runs on CPU, so search alone takes about 4 s, and the total ranged from 7 s to 22 s depending on Gemini. A GPU would make it much faster.
 - **Gemini free tier.** It returns occasional 503 errors and has daily limits. The evaluation script waits and retries.
 - **One user at a time.** There is no login and no conversation memory. The page only shows past messages. Anyone who can open the page can upload and remove files, so keep it on your own machine.
 - **Uploads.** Up to 20 MB, `.pdf` and `.md` only. Scanned PDFs (pictures of pages) have no text and are rejected. Uploaded files are not part of the evaluation, and running `python -m app.ingest` again removes them.
