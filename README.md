@@ -18,9 +18,6 @@ Running from a clean clone with `docker compose up`:
 
 ![Docker Compose](docs/docker-compose-chat.png)
 
-The evaluation runs in MLflow:
-
-![MLflow runs](docs/mlflow-runs.png)
 
 ## How it works
 
