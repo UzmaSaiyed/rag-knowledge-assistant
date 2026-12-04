@@ -9,6 +9,7 @@ from google import genai
 from google.genai import types
 
 from app.retrieval import build_hybrid_rerank_search, build_hybrid_search, build_vector_search
+from app.db import connect
 
 MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 TOP_K = int(os.getenv("TOP_K", "8"))
@@ -43,6 +44,12 @@ def _client():
         _shared["client"] = genai.Client()  # reads GEMINI_API_KEY from the shell
     return _shared["client"]
 
+def _titles():
+    if "titles" not in _shared:
+        conn = connect()
+        _shared["titles"] = dict(conn.execute("SELECT DISTINCT doc_id, title FROM chunks").fetchall())
+        conn.close()
+    return _shared["titles"]
 
 def build_prompt(question, chunks):
     sources = "\n\n".join(
@@ -77,6 +84,7 @@ def finish(question, chunks, text, search_ms=0):
             {
                 "n": n,
                 "doc_id": chunks[n - 1]["doc_id"],
+                "title": _titles().get(chunks[n - 1]["doc_id"], chunks[n - 1]["doc_id"]),
                 "page": chunks[n - 1]["page"],
                 "text": chunks[n - 1]["text"],
             }
