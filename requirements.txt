@@ -1,5 +1,4 @@
 requests
-pypdf
 pymupdf
 psycopg[binary]
 pgvector
@@ -9,4 +8,3 @@ rank-bm25
 google-genai
 fastapi
 uvicorn
-mlflow

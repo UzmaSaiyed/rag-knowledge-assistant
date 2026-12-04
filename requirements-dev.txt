@@ -1,0 +1,4 @@
+-r requirements.txt
+-r ui/requirements.txt
+pypdf
+mlflow

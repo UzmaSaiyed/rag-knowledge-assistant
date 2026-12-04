@@ -6,9 +6,20 @@ from fastapi import FastAPI
 from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field
 
-from app.generate import answer, answer_stream
 
-app = FastAPI(title="RAG Knowledge Assistant")
+from contextlib import asynccontextmanager
+
+from app.generate import METHOD, _search, answer, answer_stream
+
+
+@asynccontextmanager
+async def lifespan(app):
+    _search(METHOD)("warm up", 1)  # load the models before the first user question
+    yield
+
+
+app = FastAPI(title="RAG Knowledge Assistant", lifespan=lifespan)
+
 log = logging.getLogger("rag-api")
 
 

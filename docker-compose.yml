@@ -4,19 +4,59 @@ services:
     container_name: rag-db
     environment:
       POSTGRES_USER: rag
-      # Local development password only. Override with the POSTGRES_PASSWORD variable.
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rag_local}
       POSTGRES_DB: rag
     ports:
-      # Only reachable from this computer
       - "127.0.0.1:5432:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U rag -d rag"]
       interval: 5s
-      timeout: 3s
+      timeout: 5s
       retries: 10
+
+  ingest:
+    build: .
+    image: rag-knowledge-app
+    command: python -m scripts.prepare_data
+    environment:
+      DATABASE_URL: postgresql://rag:${POSTGRES_PASSWORD:-rag_local}@db:5432/rag
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    build: .
+    image: rag-knowledge-app
+    environment:
+      DATABASE_URL: postgresql://rag:${POSTGRES_PASSWORD:-rag_local}@db:5432/rag
+      GEMINI_API_KEY: ${GEMINI_API_KEY:?Put GEMINI_API_KEY=your_key in a file named .env}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.5-flash-lite}
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+      ingest:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.ui
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
 
 volumes:
   pgdata:
